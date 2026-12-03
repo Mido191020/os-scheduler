@@ -1,43 +1,26 @@
-# M1 Folder: FIFO & SJF Schedulers
+# Milestone 1: FIFO and SJF
 
-Two foundational CPU scheduling implementations from OSTEP Chapter 7.
+This folder contains two standalone C++ scheduling demonstrations:
 
----
+- `FIFO_ALGORITHM.cpp` selects ready jobs in input order.
+- `SJF_Scheduler_ALGORITHM.cpp` selects the ready job with the shortest total duration.
 
-## What's Inside
+Both policies are non-preemptive. The examples use built-in workloads and print simulated execution and turnaround information.
 
-### FIFO_ALGORITHM.cpp
-**First-In, First-Out (FCFS) scheduling** - processes execute in arrival order.
+## Build and run
 
-- **The Problem:** Long jobs block short ones (Convoy Effect)
-- **Example:** Jobs A(30s), B(20s), C(10s) → Avg Turnaround = 46.67 ticks
-- **Non-preemptive:** Once started, a job runs to completion
+Run from the repository root:
 
-### SJF_Scheduler_ALGORITHM.cpp
-**Shortest Job First scheduling** - always picks the job with shortest total duration.
-
-- **The Solution:** Eliminates Convoy Effect by prioritizing short jobs
-- **Example:** Jobs C(10s), B(20s), A(30s) → Avg Turnaround = 33.33 ticks (~50% improvement)
-- **Non-preemptive:** Cannot interrupt running jobs for shorter arrivals
-
----
-
-## Build & Run
-
-```bash
-# FIFO Scheduler
-g++ FIFO_ALGORITHM.cpp -o fifo
-./fifo
-
-# SJF Scheduler
-g++ SJF_Scheduler_ALGORITHM.cpp -o sjf
-./sjf
+```sh
+g++ -std=c++17 M1/FIFO_ALGORITHM.cpp -o /tmp/fifo-scheduler
+/tmp/fifo-scheduler
 ```
 
----
+The SJF source currently uses `INT_MAX` without including `<climits>`. To compile it without changing the source, supply that header explicitly:
 
-## Key Insight
+```sh
+g++ -std=c++17 -include climits M1/SJF_Scheduler_ALGORITHM.cpp -o /tmp/sjf-scheduler
+/tmp/sjf-scheduler
+```
 
-SJF proves that execution order matters. By running shortest jobs first, we cut average turnaround time in half compared to FIFO. However, both algorithms share a critical limitation: they cannot preempt running jobs when better options arrive later.
-
-**Next Step:** M2_STCF folder implements preemption to handle late arrivals efficiently.
+These are coursework-style examples, not production schedulers or a shared automated test suite.
